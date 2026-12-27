@@ -1,0 +1,99 @@
+#about {
+  min-height: 100svh;
+}
+
+#about:focus-visible { outline-color: var(--color-bronze); outline-offset: -2px; }
+
+.about-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  padding-block: 2.25rem 2.125rem;
+}
+
+.about-meta, .about-key {
+  color: var(--color-bronze);
+  font-size: 0.625rem;
+  line-height: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-meta {
+  min-height: 2.25rem;
+  margin-right: -0.14em;
+}
+
+.about-intro {
+  margin-block: auto;
+  padding-block: 1.8125rem 2.625rem;
+  row-gap: 2.1875rem;
+}
+
+.about-name {
+  margin-left: -2px;
+  font-size: min(4.5rem, 24cqw);
+  line-height: 1.21;
+  line-height: round(1.21em, 1px);
+}
+
+.about-name span {
+  overflow-wrap: anywhere;
+  margin-top: -0.35em;
+  margin-top: round(-0.35em, 1px);
+  margin-left: 0.514em;
+}
+
+.about-copy { line-height: 1.625rem; }
+
+.about-detail {
+  column-gap: 0.75rem;
+  padding-block: 1.375rem 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1.8125rem;
+}
+
+@media (min-width: 40rem) {
+  .about-shell { padding-block: 3rem 3.6875rem; }
+  .about-meta { font-size: 0.8125rem; line-height: 1.125rem; }
+
+  .about-intro {
+    grid-template-columns: 49.56% 1fr;
+    padding-block: 3.1875rem 3.75rem;
+  }
+
+  .about-name { font-size: 11.192cqw; }
+  .about-name span { margin-left: 0.299em; }
+  .about-copy { padding-top: 1.625rem; }
+
+  .about-detail {
+    padding-block: 1.6875rem 0;
+    gap: 0.75rem;
+    font-size: min(1.625rem, 4.25cqw);
+    line-height: 1.9375rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .about-shell { padding-block: 4rem 4.6875rem; }
+
+  .about-intro {
+    grid-template-columns: 52.03125% 1fr;
+    padding-block: 3.3125rem 5.375rem;
+  }
+
+  .about-name { font-size: 9.6875cqw; }
+  .about-name span { margin-left: 0.726em; }
+  .about-copy { font-size: 1.3125rem; line-height: 2.0625rem; }
+
+  .about-detail {
+    padding-top: 2.3125rem;
+    gap: 0.625rem;
+    font-size: min(2.625rem, 3.5cqw);
+    line-height: 1.21;
+    line-height: round(1.21em, 1px);
+  }
+
+  .about-key { font-size: 0.75rem; line-height: 1rem; }
+}

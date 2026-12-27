@@ -1,0 +1,308 @@
+@import 'tailwindcss';
+
+/* The portfolio uses the Latin subset of these five Fontsource faces. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('@fontsource/manrope/files/manrope-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('@fontsource/manrope/files/manrope-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('@fontsource/manrope/files/manrope-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Match the widths of the two Hero lines while the display faces load. */
+@font-face {
+  font-family: 'Cormorant fallback';
+  src: local('Georgia'), local('Times New Roman'), local('Liberation Serif');
+  font-weight: 500;
+  size-adjust: 88%;
+}
+
+@font-face {
+  font-family: 'Cormorant fallback';
+  src: local('Georgia Italic'), local('Times New Roman Italic'), local('Liberation Serif Italic');
+  font-style: italic;
+  font-weight: 500;
+  size-adjust: 78%;
+}
+
+@theme {
+  --color-walnut: #2E1A05;
+  --color-bronze: #5C3311;
+  --color-copper: #A66B2E;
+  --color-gold: #D1A450;
+  --color-champagne: #F2D7A4;
+  --color-ivory: #FFF5E1;
+  --font-display: 'Cormorant Garamond', 'Cormorant fallback', serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --radius-button: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+}
+
+:root {
+  font-family: var(--font-sans);
+  background-color: var(--color-walnut);
+  color: var(--color-ivory);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+::selection { color: var(--color-walnut); background: var(--color-gold); }
+
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+/* A keyboard user can tab faster than the scroll and reveal animations. */
+html:has(:is(a, button):focus-visible) { scroll-behavior: auto; }
+:is(a, button):focus-visible,
+:is(.hero-shell > header, .hero-intro, .project-action, .contact-footer):has(:focus-visible) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.hero-light {
+  background:
+    radial-gradient(ellipse 90.91% 90.91% at 98.18% -1.82%, rgb(166 84 33 / 40%), transparent),
+    rgb(21 8 3 / 49%);
+}
+
+#about::before, #gallery::before, .contact-area::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-walnut);
+  mask-image: url('./assets/grain.svg');
+  opacity: 0.012;
+}
+
+.hero-shell, .about-shell, .work-shell, .gallery-shell, .skills-shell, .contact-shell {
+  width: calc(100% - 2 * min(6.154%, 2rem));
+  max-width: 92rem;
+  container-type: inline-size;
+}
+
+.hero-nav {
+  padding-block: 1rem 0.75rem;
+  row-gap: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+
+.brand {
+  font-size: clamp(1.25rem, 7.31cqw, 1.5625rem);
+  line-height: 1.2;
+}
+
+.nav-links {
+  flex: 0 0 calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+  justify-content: space-between;
+}
+
+.nav-links > :nth-child(2) { margin-left: 1.4375rem; }
+
+.underline-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.underline-link:is(:hover, :focus-visible, :active)::after {
+  transform: scaleX(1);
+}
+
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.23em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.portfolio-link > span {
+  font-family: Inter, 'Segoe UI Symbol', sans-serif;
+  font-size: 1.1em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .portfolio-link {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+  .portfolio-link:active { transition-duration: 90ms; }
+
+  .underline-link::after,
+  .portfolio-link > span {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .resume-link:is(:hover, :focus-visible) > span { transform: translate(4px, -4px); }
+  .work-link:hover > span { transform: translate(4px, 4px); }
+}
+
+.resume-link {
+  min-height: 3rem;
+  width: min(7.875rem, 44cqw);
+  font-size: 0.9375rem;
+}
+
+.resume-link:active { box-shadow: inset 0 0 0 1px var(--color-champagne); }
+
+#home:focus-visible { outline-offset: -2px; }
+
+/* Distribute the space around the split headline, allowing short screens to scroll. */
+.hero {
+  grid-template-rows: minmax(2rem, 2fr) auto minmax(3rem, 3fr) auto;
+  padding-bottom: min(10.07svh, 5.3125rem);
+}
+
+.hero-type { grid-row: 2; }
+
+.hero-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-row > span {
+  grid-column: 1;
+  line-height: 1.21;
+  /* Preserve the opening Th ligature when applying Figma's tracking. */
+  font-feature-settings: 'liga' 1;
+  letter-spacing: -0.02em;
+}
+
+.design-line {
+  grid-row: 2;
+  margin-left: -3px;
+  margin-top: 1.3125rem;
+  font-size: 14.24cqw;
+}
+
+.code-line {
+  grid-row: 1;
+  margin-top: min(9.6svh, 5.0625rem);
+  margin-right: 0.02em;
+  font-size: 16.11cqw;
+}
+
+.role {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* CSS adds tracking after the final character as well. */
+.designer { grid-row: 1; margin-right: -0.22em; }
+.developer { grid-row: 2; margin-top: 1rem; }
+.developer::after { margin-left: -0.22em; }
+
+.designer::before, .developer::after {
+  content: '';
+  width: 2.9375rem;
+  height: 1px;
+  background: var(--color-champagne);
+  opacity: 0.85;
+}
+
+.hero-intro {
+  grid-row: 4;
+  gap: 2.4375rem;
+  line-height: 1.625rem;
+}
+
+.hero-intro p { width: 100%; font-family: 'Manrope', Arial, sans-serif; }
+.work-link { min-width: 11.875rem; }
+
+@media (min-width: 40rem) {
+  .hero-shell, .about-shell, .work-shell, .gallery-shell, .skills-shell, .contact-shell { width: 89.5833%; }
+  .hero-nav { padding-bottom: 1.375rem; }
+  .brand { font-size: 1.8125rem; }
+  .nav-links { flex: none; margin-inline: auto 1.0625rem; }
+  .nav-links > :nth-child(2) { margin-left: 0; }
+
+  .hero {
+    grid-template-rows: minmax(2rem, 17fr) auto minmax(3rem, 19fr) auto;
+    padding-bottom: min(10svh, 5.875rem);
+  }
+
+  .role { font-size: 0.75rem; line-height: 1rem; }
+  .designer::before, .developer::after { width: 4.5rem; }
+  .design-line { margin-top: 1.1875rem; font-size: 12.25cqw; }
+  .code-line { margin-top: min(6.38svh, 3.75rem); font-size: 13.87cqw; }
+  .developer { margin-top: 0.9375rem; }
+
+  .hero-intro { font-size: 1.125rem; gap: 2rem; }
+  .hero-intro p { max-width: 25.625rem; }
+  .work-link { margin-top: 5px; font-size: 1.0625rem; min-width: 12.4375rem; }
+}
+
+@media (min-width: 64rem) {
+  .hero-shell, .about-shell, .work-shell, .gallery-shell, .skills-shell, .contact-shell { width: 88.8889%; }
+  .hero-nav { padding-block: 1.5625rem; font-size: 1.25rem; }
+  .brand { font-size: 2.375rem; margin-top: -4px; }
+  .nav-links { gap: 1.125rem; margin-right: 2.5625rem; }
+
+  .hero {
+    grid-template-rows: minmax(2rem, 11fr) auto minmax(3rem, 10fr) auto;
+    padding-bottom: min(8svh, 4.5rem);
+  }
+
+  .design-line { grid-row: 1; margin-top: 0; font-size: 10.89cqw; }
+  .code-line { margin-top: -0.023em; font-size: 12.406cqw; }
+  .role { font-size: 1.40625cqw; gap: 2.03cqw; line-height: 1.39; margin-top: 0.9cqw; }
+  .designer::before, .developer::after { width: 7.8125cqw; }
+  .developer { grid-row: 1; }
+
+  .hero-intro { font-size: 1.4375rem; line-height: 2rem; }
+  .hero-intro p { max-width: 42.0625rem; }
+  .work-link { margin-top: 1px; font-size: 1.375rem; line-height: 2.125rem; min-width: 15.1875rem; }
+}

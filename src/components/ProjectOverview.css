@@ -1,0 +1,44 @@
+.project-overview { --dialog-width: 43rem; }
+.project-overview .dialog-title { margin-bottom: 1rem; text-wrap: balance; }
+
+.overview-image {
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-control);
+}
+
+.project-overview h3 {
+  margin-block: 1.375rem 0.5rem;
+  color: var(--color-bronze);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.overview-features { padding-left: 1.25rem; list-style: disc; }
+.overview-features li::marker { color: var(--color-copper); }
+.overview-features li + li { margin-top: 0.25rem; }
+.overview-stack { gap: 0.5rem; font-size: 0.875rem; }
+.overview-stack li {
+  padding: 0.25rem 0.875rem;
+  border: 1px solid var(--color-copper);
+  border-radius: 999px;
+}
+
+/* Keep both actions reachable while the longer overviews scroll. */
+.project-overview .dialog-footer {
+  position: sticky;
+  bottom: 0;
+  margin-block: 0.75rem -1rem;
+  padding-block: 0.75rem;
+  background: var(--color-ivory);
+}
+
+.project-overview .dialog-footer::before {
+  content: '';
+  position: absolute;
+  inset: -0.75rem 0 100%;
+  background: linear-gradient(transparent, var(--color-ivory));
+  pointer-events: none;
+}
