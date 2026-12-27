@@ -1,5 +1,7 @@
 # Sujan Devadiga — Personal Portfolio
 
+[View the live portfolio](https://sujan-devadiga.vercel.app/)
+
 My portfolio brings together software development and UI/UX design. It includes project walkthroughs, an Event Hub case study, and my résumé.
 
 ## Explore the portfolio
@@ -41,7 +43,7 @@ Phase 9.7.4 recorded median Lighthouse scores of **100/100** for Performance, Ac
 
 ## Vercel deployment
 
-The planned deployment uses Vercel's GitHub integration with the following project settings.
+The portfolio is live on Vercel. Vercel's GitHub integration automatically builds each push to the [`main` branch](https://github.com/SUJAN-36/sujan-portfolio/tree/main) and publishes successful builds to production.
 
 | Setting | Value |
 | --- | --- |
@@ -52,4 +54,8 @@ The planned deployment uses Vercel's GitHub integration with the following proje
 | Build command | `npm run build` |
 | Output directory | `dist` |
 
-Once the public HTTPS address is confirmed, set the canonical link and `og:url` in `index.html`. Set `og:image` and `twitter:image` to the absolute URL of `social-preview.jpg` (1200 × 630) and add image alt text. Use the homepage URL for the JSON-LD Person's `url` and any domain-based `@id`.
+## Production SEO
+
+The canonical link, Open Graph URL, and Person structured data use `https://sujan-devadiga.vercel.app/`. The Person identifier ends in `#person`. Open Graph and Twitter/X cards reference the same [1200 × 630 preview image](https://sujan-devadiga.vercel.app/social-preview.jpg) with descriptive alt text.
+
+[`robots.txt`](public/robots.txt) allows crawling and points to the [sitemap](public/sitemap.xml). The sitemap lists only the homepage because sections and project dialogs share that page.

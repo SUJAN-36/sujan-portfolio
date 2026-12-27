@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://sujan-devadiga.vercel.app/sitemap.xml
